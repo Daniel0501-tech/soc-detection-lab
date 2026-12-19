@@ -1,16 +1,16 @@
 # Lab 03: TCP SYN Scan (`-sS`) vs. TCP Connect Scan (`-sT`)
 
-## Objetivo
-Comparar cómo se ven un escaneo **TCP Connect (`-sT`)** y un **TCP SYN (`-sS`)** tanto en la red (`tshark`) como en los logs de la aplicación (servidor HTTP en Python).
+## Objective
+Compare the network-level and application-level behavior of a **TCP Connect scan (`-sT`)** versus a **TCP SYN / Half-Open scan (`-sS`)** using `nmap` and `tshark` against a local Python HTTP server, evaluating visibility from a SOC analyst's perspective.
 
-## Entorno
+## Environment
 * Fedora Workstation (VirtualBox)
-* `nmap`, `tshark`, `python3` (`http.server` en el puerto `8080`)
+* `nmap`, `tshark`, `python3` (`http.server` on port `8080`)
 
-## Evidencia obtenida
+## Evidence
 
-### 1. Captura en red (`lab03_syn_scan.pcap`)
-Al ejecutar `sudo nmap -sS -p 8080 127.0.0.1`, `tshark` capturó:
+### 1. Network Capture (`lab03_syn_scan.pcap`)
+Running `sudo nmap -sS -p 8080 127.0.0.1`, `tshark` captured:
 
 ```text
 1 0.000000000  127.0.0.1 → 127.0.0.1  TCP 58 38156 → 8080 [SYN] Seq=0 Win=1024 Len=0 MSS=1460
